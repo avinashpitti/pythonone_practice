@@ -164,3 +164,8 @@ class C:
         return x * 2
 
 print(C.f(5))
+
+
+def f(n):
+    return [lambda: i for i in range(n)]
+print([g() for g in f(3)])
