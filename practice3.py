@@ -169,3 +169,10 @@ print(C.f(5))
 def f(n):
     return [lambda: i for i in range(n)]
 print([g() for g in f(3)])
+
+
+def f(x):
+    if x==0:
+        return 0
+    return f(x-1)+x
+print(f(4))
