@@ -1,41 +1,44 @@
-# 1
+fruits=["apple", "banana", "cherry", "dates"]
+print(f"first element : {fruits[0]} and last element : {fruits[-1]}")
+print(f"length of fruits is {len(fruits)}")
+print(f"elements at index 1 and 2 is {fruits[1:3]}")
+print(fruits[::-1])
 
-s="webdeveloper"
-print(s[:3])
-print(s[-4:])
-print(s[3:7])
-print(s[::-1])
-
-# 2
-
-name=" Avinash Kumar "
-name=name.strip().upper().replace("KUMAR","K").split()
-name="-".join(name)
-print(name)
+#2
+nums=[10,20,30]
+nums.append(40)
+print(nums)
+nums.insert(1,15)
+print(nums)
+nums.remove(20)
+print(nums)
+print(nums.pop())
+print(nums)
 
 # 3
+scores = [88, 45, 92, 67, 45, 99]
+print(sorted(scores))
+print(scores)
+print(scores.index(45))
+print(scores.count(45))
 
-price=1499.5
-Discount=0.15
-after_disc=price-(price*Discount)
-print(f"Price :{price:.2f}")
-print(f"after-disc :{after_disc : .2f}")
-print(f"Discount :{Discount:.0%}")
-
+scores.sort(reverse=True)
+print(scores)
+print(f"max_score : {max(scores)} and minimum_score : {min(scores)}")
 
 # 4
-email=input("Enter an email address :  ")
-email=email.strip().lower()
-if "@" in email and "." in email.split("@")[-1]:
-    print(f"Valid email :{email}")
-else:
-    print("Invalid email")
-
+nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_nums=[n for n in nums if n%2==0]
+print(even_nums)
+sqrs=[n**2 for n in even_nums]
+print(sqrs)
+fact=[f"{n}!" for n in nums]
+print(fact)
 
 # 5
-
-text = "the quick brown fox jumps over the lazy dog"
-print(text.count("the"))
-print(text.find("fox"))
-print("cat" in text)
-print(text.startswith("the") and text.endswith("dog"))
+user_ids = ["101", "102", "103", "104"]
+print(user_ids)
+int_ids=[int(id) for id in user_ids]
+print(int_ids)
+filt=[id for id in int_ids if id <= 103]
+print(filt)
