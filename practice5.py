@@ -1,45 +1,41 @@
 # 1
-my_name="avinash"
-my_age=22
-height=1.56
-is_student=True
 
-print(type(my_name)) 
-print(type(my_age)) 
-print(type(height)) 
-print(type(is_student)) 
+s="webdeveloper"
+print(s[:3])
+print(s[-4:])
+print(s[3:7])
+print(s[::-1])
 
 # 2
 
-data="123"
-data=int(data)
-print(data+10)
-
-data1="45.67"
-data1=float(data1)
-print(data1*2)
+name=" Avinash Kumar "
+name=name.strip().upper().replace("KUMAR","K").split()
+name="-".join(name)
+print(name)
 
 # 3
 
-x=10
-y=3
-print(x//y)
-print(x/y)
-print(x%y)
-print(x**3)
+price=1499.5
+Discount=0.15
+after_disc=price-(price*Discount)
+print(f"Price :{price:.2f}")
+print(f"after-disc :{after_disc : .2f}")
+print(f"Discount :{Discount:.0%}")
+
 
 # 4
-# print(int("3.14")) valueError
-a="3.14"
-a=float(a)
-a=int(a)
-print(a)
+email=input("Enter an email address :  ")
+email=email.strip().lower()
+if "@" in email and "." in email.split("@")[-1]:
+    print(f"Valid email :{email}")
+else:
+    print("Invalid email")
+
 
 # 5
 
-age=input("Enter your age : ")
-if age.isdigit():
-    age=int(age)
-    print(f"User age is {age} years old.")
-else:
-    print("Invalid age")
+text = "the quick brown fox jumps over the lazy dog"
+print(text.count("the"))
+print(text.find("fox"))
+print("cat" in text)
+print(text.startswith("the") and text.endswith("dog"))
