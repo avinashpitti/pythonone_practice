@@ -1,54 +1,59 @@
-score=78
-if score >= 90:
-    print("A")
-elif score >= 80:
-    print("B")
-elif score >= 70:
-    print("C")
-elif score >= 60:
-    print("D")
-else:
-    print("F")
+#1
+fruits = ["apple", "banana", "cherry"]
 
-# 2
-age=17
-print("adult" if age>=18 else "minor")
+for index,fruit in enumerate(fruits):
+    print(f"{index}:{fruit}")
 
-# 3
-is_logged_in = True
-is_admin = False
-has_permission = True
+#2
+names = ["Alice", "Bob", "Charlie"]
+for index,name in enumerate(names):
+    print(f"{index}.{name}")
 
-allowed= is_logged_in and (is_admin or has_permission)
-print(allowed)
-print(not is_logged_in)
 
-# 4
-command="start"
-match command:
-    case "start":
-        print("starting")
-    case "stop":
-        print("stopping")
-    case "restart":
-        print("restarting")
-    case _:
-        print("Unknown Command")
+#3
+n=0
+while n < 20 :
+    n+=1
+    if n==15:
+        break
+    if n % 3 ==0:
+        continue
+    print(n)
+
+#4
+keys = ["name", "age", "city"]
+values = ["Avinash", 22, "Delhi"]
+
+user=dict(zip(keys,values))
+print(user)
+
+for key,value in zip(keys,values):
+    print(f"{key}={value}")
 
 
 # 5
-method = "POST"
-path = "/api/users"
-is_authenticated = True
+products = [
+    {"name": "laptop", "price": 50000, "in_stock": True},
+    {"name": "mouse", "price": 500, "in_stock": True},
+    {"name": "monitor", "price": 12000, "in_stock": False},
+    {"name": "keyboard", "price": 1500, "in_stock": True},
+]
 
-if method=="GET" and path.startswith("/api/"):
-    print("Public API GET allowed")
-elif method=="POST" and is_authenticated:
-    print("Authenticated POST allowed")
-elif method=="POST" and not is_authenticated:
-    print("401 Unauthorized")
-else:
-    print("404 Not Found")
+for product in products:
+    if product["in_stock"]:
+        print(product["name"])
 
 
-        
+total_price=0
+for product in products:
+    if product["in_stock"]:
+        total_price+=product["price"]
+print(total_price)
+
+max_price=0
+max_item=""
+for product in products:
+    if product["in_stock"] and product["price"] > max_price:
+        max_price=product["price"]
+        max_item=product["name"]
+print(max_item)
