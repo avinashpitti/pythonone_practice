@@ -1,59 +1,62 @@
 #1
-fruits = ["apple", "banana", "cherry"]
-
-for index,fruit in enumerate(fruits):
-    print(f"{index}:{fruit}")
+def greet(name):
+    return f"Hello, {name}!"
+print(greet("Avinash"))
+# greet() TypeError: greet() missing 1 required positional argument: 'name'
 
 #2
-names = ["Alice", "Bob", "Charlie"]
-for index,name in enumerate(names):
-    print(f"{index}.{name}")
+def create_user(name,role="user",active=True):
+    return {"name":name, "role":role,"active":active}
+print(create_user("Alice"))
+print(create_user("Bob","admin"))
+print(create_user("Charlie",active=False))
 
+# 3
+def total(*args):
+    return sum(args)
+print(total(1,2,3,4))
 
-#3
-n=0
-while n < 20 :
-    n+=1
-    if n==15:
-        break
-    if n % 3 ==0:
-        continue
-    print(n)
+def build_profile(**kwargs):
+    return kwargs
+print(build_profile(name="Avinash", age=22, city="Delhi"))
 
-#4
-keys = ["name", "age", "city"]
-values = ["Avinash", 22, "Delhi"]
+def mixed(a,*args,**kwargs):
+    print(a)
+    print(args)
+    print(kwargs)
+mixed(1,2,3,x=10,y=20)
 
-user=dict(zip(keys,values))
-print(user)
+# 4
+def counter():
+    count=0
+    count+=1
+    print(count)
+counter()
+counter()
 
-for key,value in zip(keys,values):
-    print(f"{key}={value}")
-
+count=0
+def counter():
+    # count=0
+    global count
+    count+=1
+    return count
+print(counter())
+print(counter())
 
 # 5
-products = [
-    {"name": "laptop", "price": 50000, "in_stock": True},
-    {"name": "mouse", "price": 500, "in_stock": True},
-    {"name": "monitor", "price": 12000, "in_stock": False},
-    {"name": "keyboard", "price": 1500, "in_stock": True},
-]
-
-for product in products:
-    if product["in_stock"]:
-        print(product["name"])
-
-
-total_price=0
-for product in products:
-    if product["in_stock"]:
-        total_price+=product["price"]
-print(total_price)
-
-max_price=0
-max_item=""
-for product in products:
-    if product["in_stock"] and product["price"] > max_price:
-        max_price=product["price"]
-        max_item=product["name"]
-print(max_item)
+def validate_user(data):
+    errors=[]
+    # check name
+    if not data.get("name"):
+        errors.append("name is required")
+    # check age
+    age=data.get("age")
+    if not isinstance(age,int) or isinstance(age,bool) or age < 18:
+        errors.append("age must be an int >=18")
+    # check email
+    email=data.get("email","")
+    if "@" not in email:
+        errors.append("invalid email")
+    return errors
+print(validate_user({"name": "Alice", "age": 25, "email": "alice@example.com"}))  
+print(validate_user({"name": "", "age": 15, "email": "bad"}))
