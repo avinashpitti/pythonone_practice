@@ -1,12 +1,14 @@
-def my_decorator(func):
-    def wrapper():
-        print("Before function runs")
-        func()
-        print("After function runs")
-    return wrapper
+def countdown(n):
+    if n==0:
+        print("Done")
+        return
+    print(n)
+    countdown(n-1)
+countdown(3)
 
-@my_decorator
-def say_hello():
-    print("hello!")
-say_hello()
-
+def factorial(n):
+    if n==0 or n==1:
+        return 1
+    return n*factorial(n-1)
+print(factorial(0))
+    
