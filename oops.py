@@ -18,4 +18,23 @@ print(u2.name)
 print(u2.age)
 print(u1.greet())
 print(u2.greet())
+
+
+class Book:
+    def __init__(self,title,author,pages):
+        self.title=title
+        self.author=author
+        self.pages=pages
+        self.is_read=False
+    def mark_as_read(self):
+        self.is_read=True
+    def __str__(self):
+        status="Read" if self.is_read else "unread"
+        return f"{self.title} by {self.author} ({self.pages} pages) -{status}"
+
+b1=Book("Cinderella","Mark antony",330)
+print(b1)
+b1.mark_as_read()
+print(b1)
+
         
