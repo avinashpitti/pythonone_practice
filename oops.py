@@ -82,7 +82,7 @@ class BankAccount:
     def withdraw(self,amount):
         if amount <=0:
             print("amount must be positive")
-            return
+            return False
         if amount > self.balance:
             print("Insufficient balance")
             return False
